@@ -1,0 +1,60 @@
+CREATE TABLE `destinations` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`region` varchar(128) NOT NULL,
+	`category` varchar(64) NOT NULL DEFAULT 'Cultura',
+	`description` text,
+	`rating` decimal(3,1) NOT NULL DEFAULT '4.5',
+	`distance` int NOT NULL DEFAULT 100,
+	`image` text,
+	`offlineAvailable` boolean NOT NULL DEFAULT true,
+	`highlights` text,
+	`latitude` decimal(10,7),
+	`longitude` decimal(10,7),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `destinations_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `experiences` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`title` varchar(255) NOT NULL,
+	`category` varchar(64) NOT NULL DEFAULT 'gastronomia',
+	`categoryIcon` varchar(64) NOT NULL DEFAULT 'fork.knife',
+	`description` text,
+	`price` decimal(8,2) NOT NULL DEFAULT '80.00',
+	`currency` varchar(8) NOT NULL DEFAULT 'PEN',
+	`duration` varchar(64) NOT NULL DEFAULT '3 horas',
+	`location` varchar(512) NOT NULL,
+	`region` varchar(128) NOT NULL,
+	`rating` decimal(3,1) NOT NULL DEFAULT '4.5',
+	`reviews` int NOT NULL DEFAULT 0,
+	`available` boolean NOT NULL DEFAULT true,
+	`schedule` varchar(128),
+	`contact` varchar(64),
+	`image` text,
+	`tags` text,
+	`includes` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `experiences_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `wifi_points` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`venueType` varchar(64) NOT NULL DEFAULT 'kiosk',
+	`location` varchar(512) NOT NULL,
+	`region` varchar(128) NOT NULL,
+	`speed` varchar(32) NOT NULL DEFAULT '20 Mbps',
+	`hours` varchar(64) NOT NULL DEFAULT '8:00 - 20:00',
+	`status` enum('active','inactive','maintenance') NOT NULL DEFAULT 'active',
+	`provider` enum('Starlink','HughesNet','Viasat') NOT NULL DEFAULT 'Starlink',
+	`freeMinutes` int NOT NULL DEFAULT 30,
+	`latitude` decimal(10,7),
+	`longitude` decimal(10,7),
+	`affiliation` varchar(255) NOT NULL DEFAULT 'Red Nómada Afiliado',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `wifi_points_id` PRIMARY KEY(`id`)
+);
